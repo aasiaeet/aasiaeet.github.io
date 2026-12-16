@@ -142,6 +142,11 @@ def parse_entry(entry_type, key, content):
         if url_match:
             entry['url'] = url_match.group(0)
 
+    # Publication status: explicit `status` field, else inferred from the venue
+    preprint_venues = {'', 'arxiv', 'biorxiv', 'medrxiv', 'zenodo'}
+    entry['status'] = fields.get('status') or (
+        'preprint' if entry['venue'].strip().lower() in preprint_venues else 'published')
+
     # Keywords/tags
     keywords = fields.get('keywords', '')
     if keywords:

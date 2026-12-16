@@ -199,3 +199,25 @@
 .dark .pub-view-switcher {
   background: var(--code-bg);
 }
+
+/* Status badge */
+.pub-status {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0 0.45rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--primary);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+}
+
+.pub-status-preprint {
+  color: var(--secondary);
+  font-weight: 500;
+}
+
+.pub-section-heading {
+  margin-top: 2.5rem;
+  font-size: 1.3rem;
+}

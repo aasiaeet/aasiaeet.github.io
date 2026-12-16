@@ -184,3 +184,77 @@ zhu_auprc_2025:
 - Cell Perturbation Experiments
 - In silico Cell Models
 - Evaluation Metrics
+mallal_assigning_2026:
+- Immunology
+- Immune Checkpoint Inhibitors
+- Drug Hypersensitivity
+mukherjee_drug_2026:
+- SJS/TEN
+- SCAR
+- Drug Hypersensitivity
+mukherjee_seasonality_2026:
+- SJS/TEN
+- SCAR
+- Drug Hypersensitivity
+asiaee_specialist_2026:
+- Machine Learning
+- Mechanistic Interpretability
+- Causal Inference
+asiaee_identifying_2026:
+- Causal Discovery
+- Structure Learning
+- Deconfounding
+asiaee_mediator_2026:
+- Computational Biology
+- Immunology
+- T Cell
+asiaee_disentangling_2026:
+- Computational Biology
+- Causal Inference
+asiaee_deep_2026:
+- Immunology
+- Machine Learning
+asiaee_plasma_2026:
+- Drug Hypersensitivity
+- Statistical Methods
+asiaee_long_2026:
+- Electronic Health Records
+- Machine Learning
+asiaee_electronic_2026:
+- Electronic Health Records
+asiaee_self-reported_2026:
+- Electronic Health Records
+- Machine Learning
+asiaee_design_2026:
+- Electronic Health Records
+asiaee_hla_2026:
+- Immunology
+- Computational Biology
+asiaee_hla-i_2026:
+- Immunology
+- Computational Biology
+asiaee_structural_2026:
+- Immunology
+- T Cell
+- Computational Biology
+asiaee_accounting_2026:
+- Immunology
+- T Cell
+- Keystone Theory
+asiaee_accounting_2026-1:
+- Immunology
+- T Cell
+- Statistical Methods
+asiaee_conserved_2026:
+- Immunology
+- Keystone Theory
+asiaee_mapping_2026:
+- Computational Biology
+- Immunology
+asiaee_organizing_2026:
+- Immunology
+- T Cell
+- NK Cell
+asiaee_compartmentalization_2026:
+- Immunology
+- Keystone Theory

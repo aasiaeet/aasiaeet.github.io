@@ -22,18 +22,25 @@
     <p><em>No publications found. Run bib2json.py to generate publications.json.</em></p>
     {{- else }}
 
-    {{/* Sort by year ascending to get publication numbers (oldest=1) */}}
-    {{- $sortedByYear := sort $publications "year" "asc" -}}
-    {{- $pubNumbers := dict -}}
-    {{- $counter := 1 -}}
-    {{- range $sortedByYear -}}
-      {{- $pubNumbers = merge $pubNumbers (dict .key $counter) -}}
-      {{- $counter = add $counter 1 -}}
+    {{/* Published and accepted papers first, then preprints */}}
+    {{- $published := slice -}}
+    {{- $preprints := slice -}}
+    {{- range $publications -}}
+      {{- if eq .status "preprint" }}{{ $preprints = $preprints | append . }}{{ else }}{{ $published = $published | append . }}{{ end -}}
     {{- end -}}
+    {{- $sections := slice (dict "id" "published" "title" "Published and accepted" "items" $published) (dict "id" "preprints" "title" "Preprints" "items" $preprints) -}}
+
+    {{- range $section := $sections }}
+    {{- $group := $section.items }}
+    {{- $pubNumbers := dict -}}
+    {{- range $i, $p := sort $group "year" "asc" -}}
+      {{- $pubNumbers = merge $pubNumbers (dict $p.key (add $i 1)) -}}
+    {{- end }}
+    <h2 class="pub-section-heading" id="{{ $section.id }}">{{ $section.title }}</h2>
 
     {{/* Group publications by year (descending for display) */}}
     {{- $years := slice -}}
-    {{- range $publications -}}
+    {{- range $group -}}
       {{- if not (in $years .year) -}}
         {{- $years = $years | append .year -}}
       {{- end -}}
@@ -42,14 +49,14 @@
 
     {{- range $year := $years }}
       {{- if gt $year 0 }}
-      <h2 class="pub-year-heading" id="year-{{ $year }}">{{ $year }}</h2>
+      <h3 class="pub-year-heading" id="{{ $section.id }}-{{ $year }}">{{ $year }}</h3>
       {{- else }}
-      <h2 class="pub-year-heading" id="in-progress">In the Pipeline</h2>
+      <h3 class="pub-year-heading" id="{{ $section.id }}-in-progress">In the Pipeline</h3>
       {{- end }}
 
       {{/* Collect publications for this year with their numbers */}}
       {{- $yearPubs := slice -}}
-      {{- range $publications }}
+      {{- range $group }}
         {{- if eq .year $year }}
           {{- $num := index $pubNumbers .key -}}
           {{- $yearPubs = $yearPubs | append (dict "pub" . "num" $num) -}}
@@ -62,6 +69,8 @@
       {{- range $yearPubs }}
         {{- partial "publication-item.html" . -}}
       {{- end }}
+    {{- end }}
+
     {{- end }}
 
     {{- end }}

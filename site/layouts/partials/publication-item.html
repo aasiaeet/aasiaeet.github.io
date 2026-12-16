@@ -11,9 +11,10 @@
       {{- if $pub.venue }}<em>{{ $pub.venue }}</em>{{- end }}
       {{- if $pub.volume }}, {{ $pub.volume }}{{- end }}
       {{- if $pub.number }}({{ $pub.number }}){{- end }}
-      {{- if $pub.pages }}, {{ $pub.pages }}{{- end }}
+      {{- if $pub.pages }}, {{ replace $pub.pages "--" "–" }}{{- end }}
       {{- if $pub.year }}, {{ $pub.year }}{{- end }}.
     </span>
+    {{- if eq $pub.status "accepted" }}<span class="pub-status">Accepted</span>{{ else if eq $pub.status "preprint" }}<span class="pub-status pub-status-preprint">Preprint</span>{{ end }}
     <span class="pub-links">
       {{- $pdfPath := printf "/publications/%s.pdf" $pub.key -}}
       {{- if fileExists (printf "static%s" $pdfPath) }}<a href="{{ $pdfPath }}" target="_blank">PDF</a>
@@ -26,12 +27,12 @@
       {{- if $pub.code }}<a href="{{ $pub.code }}" target="_blank" rel="noopener">Code</a>{{- end }}
       <a href="#" class="bib-copy" onclick="copyBib(event, '{{ $pub.key }}')" title="Copy citation to clipboard">BIB</a>
     </span>
-    <div class="bib-entry" id="bib-{{ $pub.key }}" style="display:none;">@{{ $pub.type }}{{ "{" }}{{ $pub.key }},
+    <div class="bib-entry" id="bib-{{ $pub.key }}" style="display:none;">@{{ if and (eq $pub.type "misc") (eq $pub.venue "arXiv") }}article{{ else }}{{ $pub.type }}{{ end }}{{ "{" }}{{ $pub.key }},
   title = {{ "{" }}{{ $pub.title }}{{ "}" }},
   author = {{ "{" }}{{ delimit $pub.authors " and " }}{{ "}" }},
   year = {{ "{" }}{{ $pub.year }}{{ "}" }},
   {{- if $pub.venue }}
-  {{ if eq $pub.venue_type "journal" }}journal{{ else if eq $pub.venue_type "conference" }}booktitle{{ else }}publisher{{ end }} = {{ "{" }}{{ $pub.venue }}{{ "}" }},
+  {{ if eq $pub.venue_type "journal" }}journal{{ else if eq $pub.venue_type "conference" }}booktitle{{ else }}publisher{{ end }} = {{ "{" }}{{ if and (eq $pub.venue "arXiv") $pub.arxiv }}arXiv preprint arXiv:{{ $pub.arxiv }}{{ else if and (in (slice "bioRxiv" "medRxiv") $pub.venue) $pub.doi }}{{ $pub.venue }} {{ $pub.doi }}{{ else }}{{ $pub.venue }}{{ end }}{{ "}" }},
   {{- end }}
   {{- if $pub.volume }}
   volume = {{ "{" }}{{ $pub.volume }}{{ "}" }},
