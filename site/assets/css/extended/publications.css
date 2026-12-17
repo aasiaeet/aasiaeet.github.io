@@ -221,3 +221,44 @@
   margin-top: 2.5rem;
   font-size: 1.3rem;
 }
+
+/* Jump menu between published papers and preprints */
+.pub-jump {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-bottom: 1rem;
+  padding: 0.6rem 0;
+  background: var(--theme);
+  border-bottom: 1px solid var(--border);
+}
+
+.post-content .pub-jump a {
+  padding: 0.15rem 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--secondary);
+  text-decoration: none;
+  box-shadow: none;
+  border-bottom: 2px solid transparent;
+}
+
+.post-content .pub-jump a:hover,
+.post-content .pub-jump a.active {
+  color: var(--primary);
+  border-bottom-color: var(--tertiary);
+}
+
+.pub-jump-count {
+  font-size: 0.8em;
+  opacity: 0.7;
+}
+
+/* Keep headings clear of the sticky menu when jumped to */
+.pub-section-heading,
+.pub-year-heading {
+  scroll-margin-top: 4rem;
+}

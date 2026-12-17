@@ -30,6 +30,13 @@
     {{- end -}}
     {{- $sections := slice (dict "id" "published" "title" "Published and accepted" "items" $published) (dict "id" "preprints" "title" "Preprints" "items" $preprints) -}}
 
+    {{/* Jump menu: stays in view while scrolling */}}
+    <nav class="pub-jump" aria-label="Publication sections">
+      {{- range $sections }}
+      <a href="#{{ .id }}">{{ .title }} <span class="pub-jump-count">{{ len .items }}</span></a>
+      {{- end }}
+    </nav>
+
     {{- range $section := $sections }}
     {{- $group := $section.items }}
     {{- $pubNumbers := dict -}}
@@ -78,6 +85,24 @@
 </article>
 
 <script>
+/* Highlight the jump-menu link for the section being read */
+(function() {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.pub-jump a'));
+  if (!links.length) return;
+  var heads = links.map(function(a) { return document.getElementById(a.hash.slice(1)); });
+  function update() {
+    var current = 0;
+    heads.forEach(function(h, i) { if (h && h.getBoundingClientRect().top <= 120) current = i; });
+    links.forEach(function(a, i) {
+      a.classList.toggle('active', i === current);
+      if (i === current) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+
 function copyBib(event, key) {
   event.preventDefault();
   var el = document.getElementById('bib-' + key);
